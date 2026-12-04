@@ -62,6 +62,6 @@ b?g??
 ??
 ?????
 ?r??v?r")
-full_barcode = prod(test_lines)
+full_barcode = prod(lines)
 full_instructions = count_instructions(full_barcode)
 println("Total instructions (full): $full_instructions")
