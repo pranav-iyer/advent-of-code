@@ -42,10 +42,18 @@ function count_three_presses(buttons)
     end
     return sum(end_vals)
 end
-count_three_presses(buttons)
+println(count_three_presses(buttons))
 
 #%%
-
-function count_four_digits(buttons)
-    end_vals = Set(0)
+function count_all_ops!(found, n, ops)
+    if n > 9999 || n in found
+        return
+    end
+    push!(found, n)
+    for op in ops
+        count_all_ops!(found, apply(op, n), ops)
+    end
 end
+s = Set{Int64}()
+count_all_ops!(s, 0, buttons)
+println(sum(s))
